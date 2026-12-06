@@ -310,4 +310,47 @@
     }
   });
 
+  /* ---------- cursor spotlight on cards ---------- */
+  if (!reduce && window.matchMedia("(pointer: fine)").matches) {
+    var spotlightTargets = document.querySelectorAll(".index-list a, .panel, .repo");
+    spotlightTargets.forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+      });
+    });
+  }
+
+  /* ---------- stat counter animation ---------- */
+  var statNums = document.querySelectorAll(".stat-num");
+  if (statNums.length && !reduce && "IntersectionObserver" in window) {
+    var statIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var raw = el.textContent.trim();
+        var match = raw.match(/^(\d+)(.*)$/);
+        if (match) {
+          var target = parseInt(match[1], 10);
+          var suffix = match[2] || "";
+          if (target > 0) {
+            var start = 0;
+            var duration = 700;
+            var t0 = performance.now();
+            function tick(now) {
+              var p = Math.min((now - t0) / duration, 1);
+              var eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.round(start + (target - start) * eased) + suffix;
+              if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          }
+        }
+        statIO.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    statNums.forEach(function (el) { statIO.observe(el); });
+  }
+
 })();
