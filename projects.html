@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects — Showrojeet Chugh</title>
-<meta name="description" content="Live builds and open-source work: Kamino Sentinel — a Solana lending risk and liquidation-defense engine in Python — plus futures backtesting infrastructure, desk tooling and market-data utilities.">
+<title>Projects — Showrojeet Chugh · AI Systems &amp; Forward Deployed Engineering</title>
+<meta name="description" content="Production AI systems and risk tooling: multi-agent operations fleet, AgentAudit workflow grader, Kamino Sentinel liquidation-defense engine, and FuturesLab live risk automation.">
 <link rel="canonical" href="https://chugh-ak5.github.io/projects.html">
 <meta name="theme-color" content="#0A0B0D">
 <meta name="color-scheme" content="dark">
@@ -69,13 +69,13 @@
       <div>
         <div class="hero-badge" data-reveal="0">
           <span class="badge-dot"></span>
-          <span>Open-Source Risk Tooling · Solana KLend &amp; Multi-Venue</span>
+          <span>Production AI Systems · Multi-Agent Ops &amp; Risk Engineering</span>
         </div>
-        <h1 data-reveal="0">Things I build<br>when the desk is quiet.</h1>
+        <h1 data-reveal="0">Systems shipped<br>from problem to prod.</h1>
         <p class="below" data-reveal="1">
-          My projects start as a specific irritation — a risk I couldn't see, a report I had to
-          assemble by hand, a venue whose numbers I didn't trust. Everything below is real code,
-          with tests where it matters.
+          Every project below started with a real operational bottleneck — fragmented multi-agent
+          handoffs, brittle automation workflows, or risk I couldn't monitor in real time. Built in
+          Python and Linux with deterministic guardrails, fallback routing, and automated tests.
         </p>
         <div class="btn-row" style="margin-top:24px" data-reveal="2">
           <a class="btn" href="https://github.com/chugh-ak5" rel="noopener" target="_blank">github.com/chugh-ak5 ↗</a>
@@ -150,42 +150,53 @@
 
   <section class="shell">
     <div class="rail-head">
-      <p class="eyebrow"><em>02</em> Desk tooling</p>
+      <p class="eyebrow"><em>02</em> AI &amp; FDE Systems</p>
       <div>
-        <h2 class="display" data-reveal="0">Built for the desk, not the résumé.</h2>
+        <h2 class="display" data-reveal="0">Production AI &amp; automation architecture.</h2>
         <p class="lead" style="margin-top:16px" data-reveal="1">
-          Two of the systems I use most are internal: the strategy research rig and the ops stack
-          that watches my infrastructure. They aren't public, so here is what they do rather than a
-          link that goes nowhere.
+          Forward-deployed engineering case studies: taking ambiguous operational workflows, wiring
+          multi-model LLM routing with deterministic guardrails, and keeping them self-healing on Linux.
         </p>
 
         <div style="margin-top:clamp(24px,3.5vw,36px)">
           <div class="repo" data-reveal="2">
             <div>
-              <p class="repo__name">strategy-research-rig <span class="muted">/ private</span></p>
+              <p class="repo__name">multi-agent-ops-fleet <span class="muted">/ production · ARM64 Linux</span></p>
               <p class="repo__desc">
-                Event-driven backtesting framework for index futures. It exists to kill bad ideas
-                cheaply: session-aware fills, commission and slippage modelled per contract,
-                walk-forward splits, and an out-of-sample window that gets touched exactly once.
-                A strategy survives the rig before it ever sees a live account.
+                Six-agent autonomous operations fleet (CMO, COO, Trading Ops, Extension Lead, Idea Scout,
+                Growth) running on Oracle ARM64 Linux. Uses an <code>flock</code>-protected A2A message bus,
+                tiered model fallback (Gemini 4 Hydrogen → DeepSeek V4), DSML tool-call recovery,
+                resilient web-fetch fallbacks, and 30-minute <code>systemd</code> self-healing watchdogs.
               </p>
             </div>
-            <span class="repo__tag">Python</span>
-            <p class="repo__facts"><span>Event-driven</span><span>Cost realism</span><span>Walk-forward</span><span>Futures sessions</span></p>
+            <span class="repo__tag">Python · systemd · Multi-LLM</span>
+            <p class="repo__facts"><span>A2A message bus</span><span>Model fallback router</span><span>Self-healing watchdogs</span><span>Zero-downtime ops</span></p>
+          </div>
+
+          <div class="repo" data-reveal="2">
+            <div>
+              <p class="repo__name"><a href="https://github.com/chugh-ak5/pixelflow" rel="noopener" target="_blank">pixelflow · AgentAudit &amp; PropFirmGuard ↗</a></p>
+              <p class="repo__desc">
+                Client-facing automation workflow grader (<code>AgentAudit</code> — static JSON/DOM
+                dependency-graph analyzer with self-test suite) and deterministic prop-firm compliance
+                rulebook &amp; drawdown calculator (<code>PropFirmGuard</code>), structured for Cloudflare Pages deployment.
+              </p>
+            </div>
+            <span class="repo__tag repo__tag--own">Shipped</span>
+            <p class="repo__facts"><span>Workflow graph grader</span><span>Compliance calculator</span><span>Cloudflare Pages</span><span>Dodo checkout ready</span></p>
           </div>
 
           <div class="repo" data-reveal="3">
             <div>
-              <p class="repo__name">ops-stack <span class="muted">/ private</span></p>
+              <p class="repo__name"><a href="https://github.com/chugh-ak5/futures-lab" rel="noopener" target="_blank">futures-lab · live surveillance &amp; AI mentor ↗</a></p>
               <p class="repo__desc">
-                The alerting and hygiene layer for everything I run: scheduled monitors for market
-                data and price targets, log and disk checks on headless cloud instances, backup
-                verification, and a single dispatch path to Telegram so an alert can't drown in
-                email. Built to run unattended on free-tier infrastructure.
+                Event-driven futures research rig paired with a strictly read-only live broker monitor,
+                single-poller Telegram bridge, drawdown circuit breakers, and an AI trading-ops &amp; risk
+                mentor grounded in real-time execution state.
               </p>
             </div>
-            <span class="repo__tag">Python · systemd</span>
-            <p class="repo__facts"><span>Scheduled jobs</span><span>Alert routing</span><span>Health checks</span><span>Free-tier infra</span></p>
+            <span class="repo__tag">Python · Tradovate API</span>
+            <p class="repo__facts"><span>Read-only guardrails</span><span>Walk-forward rig</span><span>Single-poller safety</span><span>Live risk telemetry</span></p>
           </div>
         </div>
       </div>
