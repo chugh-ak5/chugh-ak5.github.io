@@ -37,8 +37,8 @@
   --line-gold:   rgba(56, 189, 248, 0.4);
   --inner-hi:    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
-  --max:  1180px;
-  --gut:  clamp(20px, 4.5vw, 64px);
+  --max:  min(1380px, 92vw);
+  --gut:  clamp(18px, 2.8vw, 40px);
   --rail: 176px;
 
   --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
