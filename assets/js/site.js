@@ -353,4 +353,71 @@
     statNums.forEach(function (el) { statIO.observe(el); });
   }
 
+  /* ---------- Antigravity 165-dot cursor-repulsion field ---------- */
+  if (!reduce && document.body) {
+    var c = document.getElementById("bgParticles");
+    if (!c) {
+      c = document.createElement("canvas");
+      c.id = "bgParticles";
+      document.body.insertBefore(c, document.body.firstChild);
+    }
+    var ctx = c.getContext("2d");
+    var W = c.width = window.innerWidth;
+    var H = c.height = window.innerHeight;
+    var mouseX = -9999, mouseY = -9999;
+    var pts = [];
+
+    function buildGrid() {
+      pts = [];
+      var palette = ["255,255,255", "125,211,252", "165,180,252", "110,231,183"];
+      for (var i = 0; i < 165; i += 1) {
+        var ox = Math.random() * W, oy = Math.random() * H;
+        pts.push({
+          ox: ox, oy: oy, x: ox, y: oy, vx: 0, vy: 0,
+          r: 1.3 + Math.random() * 2.1,
+          col: palette[i % palette.length],
+          phase: Math.random() * 6.28
+        });
+      }
+    }
+
+    buildGrid();
+    window.addEventListener("resize", function () {
+      W = c.width = window.innerWidth;
+      H = c.height = window.innerHeight;
+      buildGrid();
+    });
+    window.addEventListener("pointermove", function (e) { mouseX = e.clientX; mouseY = e.clientY; });
+    window.addEventListener("pointerleave", function () { mouseX = -9999; mouseY = -9999; });
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i += 1) {
+        var p = pts[i];
+        p.phase += 0.015;
+        p.ox += Math.cos(p.phase) * 0.18;
+        p.oy += Math.sin(p.phase * 0.9) * 0.18;
+        var dx = p.x - mouseX, dy = p.y - mouseY, dist = Math.hypot(dx, dy), radius = 210, energy = 0;
+        if (dist < radius && dist > 0.1) {
+          var force = (1 - dist / radius) * 3.6, angle = Math.atan2(dy, dx);
+          p.vx += Math.cos(angle) * force + Math.cos(angle + 1.57) * force * 0.35;
+          p.vy += Math.sin(angle) * force + Math.sin(angle + 1.57) * force * 0.35;
+          energy = 1 - dist / radius;
+        }
+        p.vx = (p.vx + (p.ox - p.x) * 0.032) * 0.86;
+        p.vy = (p.vy + (p.oy - p.y) * 0.032) * 0.86;
+        p.x += p.vx; p.y += p.vy;
+        ctx.fillStyle = "rgba(" + p.col + "," + (0.38 + energy * 0.58).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r + energy * 2.1, 0, Math.PI * 2); ctx.fill();
+        if (energy > 0.18) {
+          ctx.strokeStyle = "rgba(125,211,252," + (energy * 0.35).toFixed(3) + ")";
+          ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouseX, mouseY); ctx.stroke();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+  }
+
 })();
