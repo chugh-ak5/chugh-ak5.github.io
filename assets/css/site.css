@@ -406,7 +406,7 @@ h3.sub {
 .ledger__head b { color: var(--jade); font-weight: 500; }
 .ledger__profile {
   position: relative;
-  width: 100%; aspect-ratio: 1672 / 941;
+  width: 100%; aspect-ratio: 1671 / 941;
   border-bottom: 1px solid var(--line-mid);
   overflow: hidden;
   background: rgba(10, 15, 28, 0.9);
@@ -438,7 +438,7 @@ h3.sub {
   text-transform: uppercase; color: var(--paper-dim); margin-top: 4px;
 }
 @media (max-width: 560px) {
-  .ledger__profile { aspect-ratio: 1672 / 941; }
+  .ledger__profile { aspect-ratio: 1671 / 941; }
 }
 .ledger__row {
   display: grid; grid-template-columns: 96px 1fr; gap: 14px;
