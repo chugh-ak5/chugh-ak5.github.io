@@ -300,7 +300,7 @@
     }
 
     if (e.key === "c" || e.key === "C") {
-      copyText("showrojeet@gmail.com", null);
+      copyText("showrojeet@protonmail.com", null);
       return;
     }
 
