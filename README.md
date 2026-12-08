@@ -8,7 +8,7 @@ liquidity & risk. Hand-written HTML/CSS/JS, no build step, no framework, no trac
 | File | Purpose |
 |---|---|
 | `index.html` | Home — positioning, mono "ledger" panel, numbered section index, current work |
-| `resume.html` | Full CV, print-optimised, with downloadable PDF |
+| `resume.html` | Full CV, print-optimised |
 | `markets.html` | Trading method, hedging approach, Python/SQL/InfluxDB telemetry stack, AI posture |
 | `projects.html` | Flagship write-up (Kamino Sentinel), desk tooling, public GitHub repositories |
 | `systems.html` | Linux, practical security/hardening table, cloud infrastructure & cost discipline |
@@ -78,6 +78,6 @@ changes on every restart — preview only, never the address you hand out.
 - Nav is duplicated per page (no templating by design) — when adding a page, update the `<nav>`
   block and the active `aria-current="page"` in every page, plus `sitemap.xml`.
 - Keep the `<head>` block consistent: title, description, canonical, OG tags.
-- The résumé PDF is `assets/pdf/Showrojeet_Chugh_Resume.pdf`; replace it to update the download.
+- A downloadable résumé PDF can be restored later when ready.
 - Deliberately **not** published: phone number, and any repository that would read as
   offensive-security tooling (see the site owner before adding such links).
