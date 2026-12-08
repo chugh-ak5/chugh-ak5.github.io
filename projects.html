@@ -84,66 +84,90 @@
     </div>
   </section>
 
-  <section class="shell">
-    <div class="rail-head">
-      <p class="eyebrow"><em>01</em> Flagship</p>
-      <div>
-        <div class="stack" data-reveal="0">
+  <section class="shell sentinel-case">
+    <div class="sentinel-head" data-reveal="0">
+      <div class="sentinel-kicker"><span><em>01</em> Flagship system</span><span class="sentinel-live"><i></i> Mainnet telemetry</span></div>
+      <div class="sentinel-head__row">
+        <div>
           <h2 class="display">Kamino Sentinel</h2>
-          <p class="lead">
-            High-frequency monitoring, risk telemetry and a liquidation-defense engine for
-            <span class="gold">Kamino Lending on Solana</span> — built for the borrower who would
-            rather see the health factor move than discover it after the liquidation.
-          </p>
+          <p class="lead">High-frequency monitoring, risk telemetry and a liquidation-defense engine for <span class="gold">Kamino Lending on Solana</span> — built for the borrower who would rather see the health factor move than discover it after the liquidation.</p>
         </div>
+        <div class="sentinel-emblem" aria-hidden="true"><span>KS</span><small>RISK<br>ENGINE</small></div>
+      </div>
+      <div class="sentinel-stats" aria-label="Kamino Sentinel key metrics">
+        <div><strong>58</strong><span>active reserves</span></div>
+        <div><strong>184<span>ms</span></strong><span>RPC latency</span></div>
+        <div><strong>1.418</strong><span>health factor</span></div>
+        <div><strong>51/51</strong><span>tests passed</span></div>
+      </div>
+    </div>
 
-        <div class="cols-3" style="margin-top:clamp(26px,4vw,40px)">
-          <div class="panel" data-reveal="0">
-            <span class="panel__label">Observe</span>
-            <h3>Reserve &amp; obligation telemetry</h3>
-            <p>Continuous tracking of on-chain reserve utilisation, interest-rate curves and user obligation health factors, parsed straight from the lending program's accounts.</p>
-          </div>
-          <div class="panel" data-reveal="1">
-            <span class="panel__label">Model</span>
-            <h3>Stress shocks &amp; unwind maths</h3>
-            <p>Liquidation-price calculation and multi-scenario stress matrices, plus atomic flash-unwind planning so a de-leverage path exists before it's needed.</p>
-          </div>
-          <div class="panel" data-reveal="2">
-            <span class="panel__label">Act</span>
-            <h3>Alerts &amp; execution routing</h3>
-            <p>Alert dispatch with cooldown suppression to Telegram and webhooks, and Jito MEV bundle routing for unwind transactions that need to land atomically.</p>
-          </div>
-        <div class="terminal-card" data-reveal="2">
-          <div class="terminal-card__bar">
-            <span class="term-dots"><i></i><i></i><i></i></span>
-            <span class="term-title">kamino-sentinel · live rpc telemetry · solana mainnet-beta</span>
-            <span class="term-status">ACTIVE</span>
-          </div>
-          <pre class="terminal-card__code"><code><span class="t-dim">[14:22:04]</span> <span class="t-gold">KAMINO LENDING TELEMETRY</span> · Main Market (7u3...KLend)
+    <div class="sentinel-triad">
+      <article class="sentinel-step" data-reveal="0">
+        <div class="sentinel-step__top"><span class="sentinel-step__index">01</span><span class="panel__label">Observe</span></div>
+        <h3>Reserve &amp; obligation telemetry</h3>
+        <p>Continuous tracking of on-chain reserve utilisation, interest-rate curves and user obligation health factors, parsed straight from the lending program's accounts.</p>
+        <span class="sentinel-step__signal">RPC → accounts → state</span>
+      </article>
+      <article class="sentinel-step" data-reveal="1">
+        <div class="sentinel-step__top"><span class="sentinel-step__index">02</span><span class="panel__label">Model</span></div>
+        <h3>Stress shocks &amp; unwind maths</h3>
+        <p>Liquidation-price calculation and multi-scenario stress matrices, plus atomic flash-unwind planning so a de-leverage path exists before it's needed.</p>
+        <span class="sentinel-step__signal">shock → price → unwind</span>
+      </article>
+      <article class="sentinel-step" data-reveal="2">
+        <div class="sentinel-step__top"><span class="sentinel-step__index">03</span><span class="panel__label">Act</span></div>
+        <h3>Alerts &amp; execution routing</h3>
+        <p>Alert dispatch with cooldown suppression to Telegram and webhooks, and Jito MEV bundle routing for unwind transactions that need to land atomically.</p>
+        <span class="sentinel-step__signal">alert → route → settle</span>
+      </article>
+    </div>
+
+    <div class="sentinel-console" data-reveal="3">
+      <div class="sentinel-console__bar">
+        <div class="terminal-card__bar">
+          <span class="term-dots"><i></i><i></i><i></i></span>
+          <span class="term-title">kamino-sentinel · live rpc telemetry · solana mainnet-beta</span>
+        </div>
+        <span class="term-status">ACTIVE</span>
+      </div>
+      <div class="sentinel-console__body">
+        <pre class="terminal-card__code"><code><span class="t-dim">[14:22:04]</span> <span class="t-gold">KAMINO LENDING TELEMETRY</span> · Main Market (7u3...KLend)
 <span class="t-dim">[14:22:04]</span> Reserves: <span class="t-jade">58 active</span> | RPC Latency: <span class="t-jade">184ms</span> | Feeds: Jupiter v6
 <span class="t-dim">[14:22:05]</span> Obligation: 4xK9...2mP | Health Factor: <span class="t-gold">1.418</span> (Safe &gt; 1.100)
 <span class="t-dim">[14:22:05]</span> Collateral: $248,500 (SOL/JitoSOL) | Borrow: $142,300 (USDC)
 <span class="t-dim">[14:22:05]</span> Flash Unwind Plan: Armed (Atomic Jito Bundle via MEV tip routing)
 <span class="t-dim">[14:22:06]</span> Test Suite: <span class="t-jade">51 / 51 passed (100%)</span> · 0 liquidation breaches</code></pre>
-        </div>
+        <aside class="sentinel-health">
+          <span class="sentinel-health__label">Position health</span>
+          <strong>SAFE</strong>
+          <div class="health-meter"><i></i></div>
+          <div class="sentinel-health__row"><span>Health factor</span><b>1.418</b></div>
+          <div class="sentinel-health__row"><span>Liquidation floor</span><b>1.100</b></div>
+          <div class="sentinel-health__row"><span>Buffer</span><b class="t-jade">+28.9%</b></div>
+          <span class="sentinel-health__foot">flash unwind plan armed</span>
+        </aside>
+      </div>
+    </div>
 
-        <div class="tbl-wrap" style="margin-top:clamp(26px,4vw,40px)" tabindex="0" role="region" aria-label="Kamino Sentinel specification facts">
-          <table class="tbl" data-reveal="3">
-            <thead><tr><th>Fact</th><th>Detail</th></tr></thead>
-            <tbody>
-              <tr><td>Chain / protocol</td><td>Solana Mainnet-Beta · Kamino Lending (KLend) program accounts, with Jupiter price feeds for valuation</td></tr>
-              <tr><td>Verified</td><td>Live discovery confirmed against 58 on-chain reserve accounts via RPC; main market and program IDs pinned in the repo</td></tr>
-              <tr><td>Test suite</td><td>51 / 51 unit tests passing — liquidation-defense maths, flash-unwind equations, RPC failover, alert throttling, obligation parsing</td></tr>
-              <tr><td>Interfaces</td><td>Interactive terminal (live market table, position inspector, auto-deleverage planner), Python package, Dockerfile and compose for deployment</td></tr>
-              <tr><td>Language</td><td>Python 3.10+ · CI pipeline · MIT licensed</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="btn-row" style="margin-top:26px" data-reveal="4">
-          <a class="btn btn--solid" href="https://github.com/chugh-ak5/kamino-sentinel" rel="noopener" target="_blank">Repository ↗</a>
-          <a class="btn" href="digital-assets.html">Why on-chain risk →</a>
-        </div>
+    <div class="sentinel-bottom" data-reveal="4">
+      <div class="sentinel-facts" tabindex="0" role="region" aria-label="Kamino Sentinel specification facts">
+        <div class="sentinel-facts__head"><span>System specification</span><span>pinned / verified</span></div>
+        <table class="tbl">
+          <tbody>
+            <tr><td>Chain / protocol</td><td>Solana Mainnet-Beta · Kamino Lending (KLend) program accounts, with Jupiter price feeds for valuation</td></tr>
+            <tr><td>Verified</td><td>Live discovery confirmed against 58 on-chain reserve accounts via RPC; main market and program IDs pinned in the repo</td></tr>
+            <tr><td>Test suite</td><td>51 / 51 unit tests passing — liquidation-defense maths, flash-unwind equations, RPC failover, alert throttling, obligation parsing</td></tr>
+            <tr><td>Interfaces</td><td>Interactive terminal, Python package, Dockerfile and compose for deployment</td></tr>
+            <tr><td>Language</td><td>Python 3.10+ · CI pipeline · MIT licensed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sentinel-cta">
+        <span class="sentinel-cta__label">Build status</span>
+        <h3>Designed for the moment before the liquidation.</h3>
+        <p>Inspect the implementation, or follow the risk thinking behind the system.</p>
+        <div class="btn-row"><a class="btn btn--solid" href="https://github.com/chugh-ak5/kamino-sentinel" rel="noopener" target="_blank">Repository ↗</a><a class="btn" href="digital-assets.html">Why on-chain risk →</a></div>
       </div>
     </div>
   </section>
