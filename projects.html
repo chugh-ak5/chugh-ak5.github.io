@@ -167,138 +167,22 @@
 
   <section class="shell">
     <div class="rail-head">
-      <p class="eyebrow"><em>02</em> AI Solutions &amp; Automation</p>
+      <p class="eyebrow"><em>02</em> Earlier work</p>
       <div>
-        <h2 class="display" data-reveal="0">AI workflow &amp; operations architecture.</h2>
+        <h2 class="display" data-reveal="0">A small, intentional repository surface.</h2>
         <p class="lead" style="margin-top:16px" data-reveal="1">
-          Practical AI implementation case studies: taking messy operational workflows, wiring
-          multi-model LLM routing with deterministic guardrails, and keeping them self-healing on Linux.
+          Kamino Sentinel is the current flagship. The JPMC repository remains here as an archived
+          reference to an earlier software-engineering programme.
         </p>
-
-        <div style="margin-top:clamp(24px,3.5vw,36px)">
-          <div class="repo" data-reveal="2">
-            <div>
-              <p class="repo__name">multi-agent-ops-fleet <span class="muted">/ production · ARM64 Linux</span></p>
-              <p class="repo__desc">
-                Six-agent autonomous operations fleet (CMO, COO, Trading Ops, Extension Lead, Idea Scout,
-                Growth) running on Oracle ARM64 Linux. Uses an <code>flock</code>-protected A2A message bus,
-                tiered model fallback (Gemini 4 Hydrogen → DeepSeek V4), DSML tool-call recovery,
-                resilient web-fetch fallbacks, and 30-minute <code>systemd</code> self-healing watchdogs.
-              </p>
-            </div>
-            <span class="repo__tag">Python · systemd · Multi-LLM</span>
-            <p class="repo__facts"><span>A2A message bus</span><span>Model fallback router</span><span>Self-healing watchdogs</span><span>Zero-downtime ops</span></p>
-          </div>
-
-          <div class="repo" data-reveal="2">
-            <div>
-              <p class="repo__name"><a href="https://github.com/chugh-ak5/pixelflow" rel="noopener" target="_blank">pixelflow · AgentAudit &amp; PropFirmGuard ↗</a></p>
-              <p class="repo__desc">
-                Client-facing automation workflow grader (<code>AgentAudit</code> — static JSON/DOM
-                dependency-graph analyzer with self-test suite) and deterministic prop-firm compliance
-                rulebook &amp; drawdown calculator (<code>PropFirmGuard</code>), structured for Cloudflare Pages deployment.
-              </p>
-            </div>
-            <span class="repo__tag repo__tag--own">Shipped</span>
-            <p class="repo__facts"><span>Workflow graph grader</span><span>Compliance calculator</span><span>Cloudflare Pages</span><span>Dodo checkout ready</span></p>
-          </div>
-
-          <div class="repo" data-reveal="3">
-            <div>
-              <p class="repo__name"><a href="https://github.com/chugh-ak5/futures-lab" rel="noopener" target="_blank">futures-lab · live surveillance &amp; AI mentor ↗</a></p>
-              <p class="repo__desc">
-                Event-driven futures research rig paired with a strictly read-only live broker monitor,
-                single-poller Telegram bridge, drawdown circuit breakers, and an AI trading-ops &amp; risk
-                mentor grounded in real-time execution state.
-              </p>
-            </div>
-            <span class="repo__tag">Python · Tradovate API</span>
-            <p class="repo__facts"><span>Read-only guardrails</span><span>Walk-forward rig</span><span>Single-poller safety</span><span>Live risk telemetry</span></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="shell">
-    <div class="rail-head">
-      <p class="eyebrow"><em>03</em> Public repositories</p>
-      <div>
-        <h2 class="display" data-reveal="0">Open-source work and the tools I actually use.</h2>
-        <p class="lead" style="margin-top:16px" data-reveal="1">
-          Original repositories first, then the libraries and data sources that sit underneath my
-          research — useful to anyone building a quantitative workflow in Python.
-        </p>
-
-        <div class="filter-pills" role="tablist" aria-label="Filter repositories">
-          <button type="button" class="filter-pill is-active" data-cat="all">All (7)</button>
-          <button type="button" class="filter-pill" data-cat="original">Original Builds (3)</button>
-          <button type="button" class="filter-pill" data-cat="quant">Trading &amp; Quants (5)</button>
-          <button type="button" class="filter-pill" data-cat="infra">Infra &amp; Security (2)</button>
-        </div>
 
         <div style="margin-top:clamp(20px,3vw,30px)">
-          <div class="repo" data-reveal="2" data-category="original quant">
-            <div>
-              <p class="repo__name"><a href="https://github.com/chugh-ak5/kamino-sentinel" rel="noopener" target="_blank">kamino-sentinel ↗</a></p>
-              <p class="repo__desc">Solana lending risk telemetry and liquidation-defense engine. See the flagship write-up above.</p>
-            </div>
-            <span class="repo__tag repo__tag--own">Original</span>
-            <p class="repo__facts"><span>Python</span><span>MIT</span><span>Active — updated Oct 2026</span></p>
-          </div>
-
-          <div class="repo" data-reveal="3" data-category="original quant">
+          <div class="repo" data-reveal="2">
             <div>
               <p class="repo__name"><a href="https://github.com/chugh-ak5/JPMC_Virtual_Internship_Tech_Task_2020" rel="noopener" target="_blank">JPMC_Virtual_Internship_Tech_Task_2020 ↗</a></p>
               <p class="repo__desc">Completed JPMorgan Chase software-engineering virtual programme: feed-processing and data-visualisation tasks built with Python and the Perspective/Dash stack.</p>
             </div>
-            <span class="repo__tag repo__tag--own">Original</span>
+            <span class="repo__tag">Archive</span>
             <p class="repo__facts"><span>Python</span><span>Market data feeds</span><span>Visualisation</span></p>
-          </div>
-
-          <div class="repo" data-reveal="4" data-category="original quant">
-            <div>
-              <p class="repo__name"><a href="https://github.com/chugh-ak5/my-repository101" rel="noopener" target="_blank">my-repository101 ↗</a></p>
-              <p class="repo__desc">Early notebook work — the scratchpad where I learned to put market data through pandas and numpy before it became a job requirement.</p>
-            </div>
-            <span class="repo__tag repo__tag--own">Original</span>
-            <p class="repo__facts"><span>Jupyter</span><span>Data exploration</span></p>
-          </div>
-
-          <div class="repo" data-reveal="5" data-category="quant">
-            <div>
-              <p class="repo__name"><a href="https://github.com/chugh-ak5/python-tradingview-ta" rel="noopener" target="_blank">python-tradingview-ta ↗</a> · <a href="https://github.com/chugh-ak5/TradingView-data-scraper" rel="noopener" target="_blank">TradingView-data-scraper ↗</a></p>
-              <p class="repo__desc">Technical-analysis aggregation and chart-data extraction. Used as inputs to pattern research — never as a signal generator on their own.</p>
-            </div>
-            <span class="repo__tag">Upstream</span>
-            <p class="repo__facts"><span>Python</span><span>Indicator data</span><span>Research inputs</span></p>
-          </div>
-
-          <div class="repo" data-reveal="6" data-category="quant">
-            <div>
-              <p class="repo__name"><a href="https://github.com/chugh-ak5/quant-trading" rel="noopener" target="_blank">quant-trading ↗</a> · <a href="https://github.com/chugh-ak5/candlestick-patterns" rel="noopener" target="_blank">candlestick-patterns ↗</a> · <a href="https://github.com/chugh-ak5/ta-lib" rel="noopener" target="_blank">ta-lib ↗</a></p>
-              <p class="repo__desc">Strategy implementations and pattern-detection utilities I keep close for prototyping ideas in Python before they reach a proper backtest.</p>
-            </div>
-            <span class="repo__tag">Upstream</span>
-            <p class="repo__facts"><span>Strategy prototypes</span><span>Pattern detection</span><span>Indicators</span></p>
-          </div>
-
-          <div class="repo" data-reveal="7" data-category="quant infra">
-            <div>
-              <p class="repo__name"><a href="https://github.com/chugh-ak5/freqtrade" rel="noopener" target="_blank">freqtrade ↗</a> · <a href="https://github.com/chugh-ak5/python-kucoin" rel="noopener" target="_blank">python-kucoin ↗</a></p>
-              <p class="repo__desc">Crypto trading-bot framework and exchange API bindings — reference material for order handling, exchange integration and the failure modes of automated execution.</p>
-            </div>
-            <span class="repo__tag">Upstream</span>
-            <p class="repo__facts"><span>Exchange APIs</span><span>Order handling</span><span>Automation</span></p>
-          </div>
-
-          <div class="repo" data-reveal="8" data-category="infra">
-            <div>
-              <p class="repo__name"><a href="https://github.com/chugh-ak5/kali-linux-cheatsheet" rel="noopener" target="_blank">kali-linux-cheatsheet ↗</a></p>
-              <p class="repo__desc">Pentest command reference kept in the toolbox for lab work and system audits — see the systems page for how I actually use it.</p>
-            </div>
-            <span class="repo__tag">Upstream</span>
-            <p class="repo__facts"><span>Security</span><span>Linux</span><span>Lab reference</span></p>
           </div>
         </div>
       </div>
@@ -307,7 +191,7 @@
 
   <section class="shell">
     <div class="rail-head">
-      <p class="eyebrow"><em>04</em> How I work</p>
+      <p class="eyebrow"><em>03</em> How I work</p>
       <div class="cols-2">
         <ul class="rule-list" data-reveal="0">
           <li>
