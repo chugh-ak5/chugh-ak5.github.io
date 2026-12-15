@@ -1,7 +1,7 @@
-# showrojeetchugh.com
+# chugh-ak5.github.io
 
-Static multi-page personal/business site for **Showrojeet Chugh** — proprietary trader,
-liquidity & risk. Hand-written HTML/CSS/JS, no build step, no framework, no trackers.
+Static multi-page portfolio for **Showrojeet Chugh** — Execution, Operations & Market Risk.
+Hand-written HTML/CSS/JS, no build step, no framework, no trackers.
 
 ## Pages
 
